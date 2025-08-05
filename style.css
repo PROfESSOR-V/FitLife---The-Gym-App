@@ -146,6 +146,7 @@
     color: var(--sonic-silver);
     font-size: 1.6rem;
     line-height: 1.6;
+    padding-top: 60px;
   }
   
   :focus-visible { outline-offset: 4px; }
@@ -369,7 +370,7 @@
   }
   
   .logo {
-    color: var(--rich-black-fogra-29-1);
+    color: black !important;
     font-family: var(--ff-catamaran);
     font-size: 3.5rem;
     font-weight: var(--fw-900);
@@ -402,26 +403,43 @@
     width: 25px;
     margin-inline-start: auto;
   }
-  
   .navbar {
-    background-color: var(--coquelicot);
-    color: var(--white);
-    position: fixed;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: grid;
-    place-content: center;
-    visibility: hidden;
-    transition: 0.25s var(--cubic-in);
-  }
-  
-  .navbar.active {
-    visibility: visible;
-    transform: translateY(-100%);
-    transition: 0.5s var(--cubic-out);
-  }
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #222;
+  color: #fff;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.5em 2em;
+  display: flex;
+  gap: 2em;
+}
+.navbar li {
+  display: inline;
+}
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: color 0.2s;
+}
+.navbar a:hover {
+  color: #fbbf24;
+}
+
+ 
+.navbar.active {
+  visibility: visible;
+  transform: translateY(0);
+  opacity: 1;
+}
   
   .nav-close-btn {
     position: absolute;
@@ -441,6 +459,7 @@
     padding-block: 10px;
     margin-block-end: 20px;
     transition: var(--transition-1);
+    color: black !important;
   }
   
   .navbar-link:is(:hover, :focus, .active) { color: var(--rich-black-fogra-29-1); }
